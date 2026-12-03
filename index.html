@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Block Blast Plus</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#171a3a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -244,4 +247,4 @@ function draw(T){cx.clearRect(0,0,720,1000);
 $('logo').innerHTML=[0,1,0,1,1,1,0,1,0].map((v,i)=>`<i style="--d:${i};background:${v?COL[[0,2,0,5,3,4,0,7,0][i]]:'transparent'}"></i>`).join('');
 const fit=()=>{$('app').style.fontSize=Math.max(12,$('app').clientWidth/22)+'px'};addEventListener('resize',fit);fit();
 go('m');requestAnimationFrame(frame);
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
